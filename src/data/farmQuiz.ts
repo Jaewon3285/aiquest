@@ -125,6 +125,64 @@ export const abcStatements: AbcStatement[] = [
   { id: "i4", axis: "interest", text: "내가 속한 쪽의 이익이 걸렸다면 원칙보다 결과가 중요하다." },
 ];
 
+export type MbtiLetter = "E" | "I" | "S" | "N" | "T" | "F" | "J" | "P";
+
+export interface MbtiStatement {
+  id: string;
+  text: string;
+  pole: MbtiLetter;
+}
+
+// 공식 MBTI 검사가 아닌, 4개 지표를 참고한 자체 간이 문항입니다.
+export const mbtiStatements: MbtiStatement[] = [
+  { id: "e1", pole: "E", text: "사람들과 어울리고 나면 에너지가 충전된다." },
+  { id: "s1", pole: "S", text: "추상적인 이야기보다 구체적인 사실과 경험이 편하다." },
+  { id: "t1", pole: "T", text: "결정할 때 감정보다 논리와 기준을 우선한다." },
+  { id: "j1", pole: "J", text: "계획을 세우고 그대로 진행해야 마음이 편하다." },
+  { id: "i1", pole: "I", text: "혼자 있는 시간이 있어야 에너지가 회복된다." },
+  { id: "n1", pole: "N", text: "일의 의미와 가능성을 먼저 떠올린다." },
+  { id: "f1", pole: "F", text: "결정할 때 사람들의 감정과 관계를 먼저 살핀다." },
+  { id: "p1", pole: "P", text: "상황에 따라 유연하게 바꾸는 것이 편하다." },
+  { id: "e2", pole: "E", text: "처음 보는 사람에게도 먼저 말을 거는 편이다." },
+  { id: "s2", pole: "S", text: "검증된 방법을 따르는 편이 안심된다." },
+  { id: "t2", pole: "T", text: "옳고 그름을 따지는 데 주저하지 않는다." },
+  { id: "j2", pole: "J", text: "할 일은 미리 끝내 두는 편이다." },
+  { id: "i2", pole: "I", text: "말하기 전에 생각을 정리한 뒤 입을 여는 편이다." },
+  { id: "n2", pole: "N", text: "새로운 아이디어를 떠올리는 일이 즐겁다." },
+  { id: "f2", pole: "F", text: "상대가 상처받을 말은 사실이어도 돌려서 말한다." },
+  { id: "p2", pole: "P", text: "마감이 가까워질수록 집중이 잘 된다." },
+];
+
+export const mbtiTypes: Record<string, string> = {
+  INTJ: "전략가", INTP: "사색가", ENTJ: "지휘관", ENTP: "토론가",
+  INFJ: "조언자", INFP: "이상가", ENFJ: "선도자", ENFP: "활동가",
+  ISTJ: "현실주의자", ISFJ: "수호자", ESTJ: "관리자", ESFJ: "사교가",
+  ISTP: "해결사", ISFP: "예술가", ESTP: "모험가", ESFP: "분위기 메이커",
+};
+
+export const mbtiAxes: { first: MbtiLetter; second: MbtiLetter; name: string }[] = [
+  { first: "E", second: "I", name: "에너지" },
+  { first: "S", second: "N", name: "인식" },
+  { first: "T", second: "F", name: "판단" },
+  { first: "J", second: "P", name: "생활" },
+];
+
+export function calcMbti(answers: Record<string, number>) {
+  const axes = mbtiAxes.map((ax) => {
+    // 첫 번째 지표 쪽 문항은 +, 두 번째 지표 쪽 문항은 -로 합산 (범위 -8 ~ +8)
+    const raw = mbtiStatements.reduce((acc, st) => {
+      const v = (answers[st.id] ?? 3) - 3;
+      if (st.pole === ax.first) return acc + v;
+      if (st.pole === ax.second) return acc - v;
+      return acc;
+    }, 0);
+    // 동점이면 I, N, F, P 쪽으로 둔다.
+    const letter = raw > 0 ? ax.first : ax.second;
+    return { ...ax, letter, firstRatio: (raw + 8) / 16 };
+  });
+  return { code: axes.map((a) => a.letter).join(""), axes };
+}
+
 export const LIKERT_LABELS = ["전혀 아니다", "아니다", "보통", "그렇다", "매우 그렇다"];
 
 export interface AnimalInfo {

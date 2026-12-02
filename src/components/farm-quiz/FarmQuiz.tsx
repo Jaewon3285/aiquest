@@ -9,7 +9,10 @@ import {
   abcTypes,
   animalQuestions,
   animals,
+  calcMbti,
   calcScores,
+  mbtiStatements,
+  mbtiTypes,
   pickAbc,
   pickAnimal,
 } from "@/data/farmQuiz";
@@ -18,21 +21,26 @@ type Step =
   | { kind: "intro" }
   | { kind: "animal"; index: number }
   | { kind: "abc"; index: number }
+  | { kind: "mbti"; index: number }
   | { kind: "result" };
 
-const TOTAL = animalQuestions.length + abcStatements.length;
+const ABC_END = animalQuestions.length + abcStatements.length;
+const TOTAL = ABC_END + mbtiStatements.length;
 
 export default function FarmQuiz() {
   const [step, setStep] = useState<Step>({ kind: "intro" });
   const [animalAnswers, setAnimalAnswers] = useState<Record<string, Animal>>({});
   const [abcAnswers, setAbcAnswers] = useState<Record<string, number>>({});
+  const [mbtiAnswers, setMbtiAnswers] = useState<Record<string, number>>({});
 
   const answered =
     step.kind === "animal"
       ? step.index
       : step.kind === "abc"
         ? animalQuestions.length + step.index
-        : step.kind === "result"
+        : step.kind === "mbti"
+          ? ABC_END + step.index
+          : step.kind === "result"
           ? TOTAL
           : 0;
 
@@ -43,12 +51,14 @@ export default function FarmQuiz() {
       scores,
       animal: pickAnimal(animalAnswers, scores),
       abc: pickAbc(scores),
+      mbti: calcMbti(mbtiAnswers),
     };
-  }, [step, animalAnswers, abcAnswers]);
+  }, [step, animalAnswers, abcAnswers, mbtiAnswers]);
 
   const restart = () => {
     setAnimalAnswers({});
     setAbcAnswers({});
+    setMbtiAnswers({});
     setStep({ kind: "intro" });
   };
 
@@ -61,6 +71,12 @@ export default function FarmQuiz() {
   const chooseAbc = (sid: string, score: number, index: number) => {
     setAbcAnswers((prev) => ({ ...prev, [sid]: score }));
     if (index + 1 < abcStatements.length) setStep({ kind: "abc", index: index + 1 });
+    else setStep({ kind: "mbti", index: 0 });
+  };
+
+  const chooseMbti = (sid: string, score: number, index: number) => {
+    setMbtiAnswers((prev) => ({ ...prev, [sid]: score }));
+    if (index + 1 < mbtiStatements.length) setStep({ kind: "mbti", index: index + 1 });
     else setStep({ kind: "result" });
   };
 
@@ -77,7 +93,7 @@ export default function FarmQuiz() {
                 <br />
                 나는 어떤 동물이고, 가치와 이익 중 무엇으로 움직이는 사람일까요?
               </p>
-              <p className="text-sm text-gray-500">총 {TOTAL}문항 · 약 3분</p>
+              <p className="text-sm text-gray-500">총 {TOTAL}문항 · 약 5분</p>
               <Button size="lg" onClick={() => setStep({ kind: "animal", index: 0 })}>
                 시작하기
               </Button>
@@ -89,7 +105,7 @@ export default function FarmQuiz() {
           </Card>
         )}
 
-        {(step.kind === "animal" || step.kind === "abc") && (
+        {(step.kind === "animal" || step.kind === "abc" || step.kind === "mbti") && (
           <>
             <Progress value={(answered / TOTAL) * 100} />
             <p className="text-sm text-gray-500 text-right">
@@ -143,6 +159,27 @@ export default function FarmQuiz() {
           </Card>
         )}
 
+        {step.kind === "mbti" && (
+          <Card>
+            <CardContent className="p-6 space-y-4">
+              <p className="text-xs text-gray-500">얼마나 공감하시나요? (성향 문항)</p>
+              <h2 className="text-lg font-semibold">{mbtiStatements[step.index].text}</h2>
+              <div className="grid grid-cols-5 gap-2">
+                {LIKERT_LABELS.map((label, i) => (
+                  <Button
+                    key={label}
+                    variant="outline"
+                    className="h-auto whitespace-normal px-1 py-3 text-xs"
+                    onClick={() => chooseMbti(mbtiStatements[step.index].id, i + 1, step.index)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {step.kind === "result" && result && (
           <Card>
             <CardContent className="p-8 space-y-5">
@@ -150,10 +187,11 @@ export default function FarmQuiz() {
                 <div className="text-6xl">{animals[result.animal].emoji}</div>
                 <p className="text-sm text-gray-500">당신의 유형은</p>
                 <h2 className="text-2xl font-bold">
-                  {abcTypes[result.abc].label} {animals[result.animal].name}
+                  {result.mbti.code} · {abcTypes[result.abc].label} {animals[result.animal].name}
                 </h2>
-                <p className="text-gray-600">
-                  {abcTypes[result.abc].title} {animals[result.animal].tagline}
+                <p className="text-sm text-gray-500">
+                  {mbtiTypes[result.mbti.code]} 성향 × {abcTypes[result.abc].title}{" "}
+                  {animals[result.animal].tagline}
                 </p>
               </div>
 
@@ -182,6 +220,18 @@ export default function FarmQuiz() {
                 <h3 className="font-semibold">내 점수</h3>
                 <ScoreBar label="가치" value={result.scores.value} />
                 <ScoreBar label="이익" value={result.scores.interest} />
+                {result.mbti.axes.map((ax) => (
+                  <div key={ax.name} className="flex items-center gap-2 text-sm">
+                    <span className="w-6 text-right font-medium">{ax.first}</span>
+                    <div className="flex-1">
+                      <Progress value={ax.firstRatio * 100} />
+                    </div>
+                    <span className="w-6 font-medium">{ax.second}</span>
+                  </div>
+                ))}
+                <p className="text-xs text-gray-400">
+                  성향 지표는 공식 MBTI 검사와 무관한 간이 문항(16개) 결과이며 참고용입니다.
+                </p>
               </section>
 
               <Button className="w-full" onClick={restart}>
