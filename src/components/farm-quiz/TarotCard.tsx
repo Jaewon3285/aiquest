@@ -4,34 +4,37 @@ import { motion } from "framer-motion";
 export interface TarotFace {
   numeral: string;
   arcana: string;
-  emoji: string;
+  art: React.ReactNode; // 앞면 메인 일러스트
   name: string;
   tagline: string;
   keywords: string[];
-  // 뒷면(자세히)
-  sections: { title: string; text: string }[];
+  badges?: { icon: React.ReactNode; text: string }[]; // 앞면 하단 보조 특징 (ABC, 성향 지표 등)
+  sections: { title: string; text: string }[]; // 뒷면 자세한 내용
 }
 
 interface Props {
   face: TarotFace;
-  label?: string; // 카드 위쪽 작은 라벨 (예: 나의 동물)
+  label?: string;
   highlighted?: boolean;
-  defaultFlipped?: boolean;
+  size?: "md" | "lg";
 }
 
-export default function TarotCard({ face, label, highlighted, defaultFlipped }: Props) {
-  const [flipped, setFlipped] = useState(!!defaultFlipped);
+export default function TarotCard({ face, label, highlighted, size = "md" }: Props) {
+  const [flipped, setFlipped] = useState(false);
+  const lg = size === "lg";
 
   return (
-    <div className="w-full max-w-[18rem] mx-auto [perspective:1200px]">
+    <div className={`w-full mx-auto [perspective:1400px] ${lg ? "max-w-[22rem]" : "max-w-[17rem]"}`}>
       {label && (
-        <p className="mb-2 text-center text-xs tracking-widest text-amber-700/80">{label}</p>
+        <p className="mb-2 text-center text-xs tracking-widest text-stone-500">{label}</p>
       )}
       <button
         type="button"
         onClick={() => setFlipped((f) => !f)}
         aria-label={`${face.name} 카드 ${flipped ? "앞면 보기" : "자세히 보기"}`}
-        className="relative block w-full h-[27rem] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-2xl"
+        className={`relative block w-full text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 ${
+          lg ? "h-[34rem]" : "h-[27rem]"
+        }`}
       >
         <motion.div
           className="relative h-full w-full [transform-style:preserve-3d]"
@@ -39,65 +42,74 @@ export default function TarotCard({ face, label, highlighted, defaultFlipped }: 
           transition={{ duration: 0.6, ease: "easeInOut" }}
         >
           {/* 앞면 */}
-          <CardFrame highlighted={highlighted} className="[backface-visibility:hidden]">
-            <div className="flex h-full flex-col items-center justify-between text-center">
-              <div className="w-full flex justify-between text-xs font-semibold text-amber-300/90">
+          <Paper highlighted={highlighted} className="[backface-visibility:hidden]">
+            <div className="flex h-full flex-col items-center text-center">
+              <div className="w-full flex justify-between font-serif text-sm text-stone-700">
                 <span>{face.numeral}</span>
-                <span>✦</span>
+                <span className="text-xs tracking-wider">{face.arcana}</span>
                 <span>{face.numeral}</span>
               </div>
-              <div className="space-y-2">
-                <div className="text-7xl drop-shadow">{face.emoji}</div>
-                <h3 className="text-2xl font-bold text-amber-100">{face.name}</h3>
-                <p className="text-xs text-amber-200/80">{face.arcana}</p>
+              <div className={`mt-2 w-full ${lg ? "h-64" : "h-48"}`}>
+                {face.art}
               </div>
-              <div className="space-y-3">
-                <p className="text-sm text-amber-50/90 px-2">{face.tagline}</p>
-                <div className="flex flex-wrap justify-center gap-1.5">
-                  {face.keywords.map((k) => (
-                    <span
-                      key={k}
-                      className="rounded-full border border-amber-300/40 px-2 py-0.5 text-[11px] text-amber-100"
+              <h3 className={`font-bold text-stone-900 ${lg ? "text-2xl" : "text-xl"}`}>{face.name}</h3>
+              <p className="mt-1 text-sm text-stone-600">{face.tagline}</p>
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                {face.keywords.map((k) => (
+                  <span
+                    key={k}
+                    className="rounded-full border-[1.5px] border-stone-800 px-2 py-0.5 text-[11px] text-stone-800"
+                  >
+                    #{k}
+                  </span>
+                ))}
+              </div>
+              {face.badges && (
+                <div className="mt-3 w-full grid grid-cols-2 gap-2">
+                  {face.badges.map((b) => (
+                    <div
+                      key={b.text}
+                      className="flex items-center gap-1.5 rounded-md border-[1.5px] border-dashed border-stone-700 px-2 py-1 text-[11px] leading-tight text-stone-800"
                     >
-                      #{k}
-                    </span>
+                      <span className="h-8 w-8 shrink-0">{b.icon}</span>
+                      <span className="text-left">{b.text}</span>
+                    </div>
                   ))}
                 </div>
-                <p className="text-[10px] text-amber-300/60">눌러서 뒤집기</p>
-              </div>
+              )}
+              <p className="mt-auto pt-2 text-[10px] text-stone-400">눌러서 뒤집기</p>
             </div>
-          </CardFrame>
+          </Paper>
 
-          {/* 뒷면 (자세한 내용) */}
-          <CardFrame
+          {/* 뒷면 */}
+          <Paper
             highlighted={highlighted}
             className="[backface-visibility:hidden] [transform:rotateY(180deg)]"
           >
             <div className="flex h-full flex-col">
-              <div className="mb-2 text-center">
-                <span className="text-2xl mr-1">{face.emoji}</span>
-                <span className="font-bold text-amber-100">{face.name}</span>
+              <div className="mb-2 flex items-center justify-center gap-2">
+                <span className="h-10 w-10">{face.art}</span>
+                <span className="font-bold text-stone-900">{face.name}</span>
               </div>
-              <div className="flex-1 space-y-2.5 overflow-y-auto pr-1 text-[13px] leading-relaxed text-amber-50/95">
+              <div className="flex-1 space-y-2.5 overflow-y-auto pr-1 text-[13px] leading-relaxed text-stone-800">
                 {face.sections.map((s) => (
                   <section key={s.title}>
-                    <h4 className="text-[11px] font-semibold tracking-wide text-amber-300">
-                      {s.title}
-                    </h4>
+                    <h4 className="text-[11px] font-bold tracking-wide text-stone-500">{s.title}</h4>
                     <p>{s.text}</p>
                   </section>
                 ))}
               </div>
-              <p className="mt-1 text-center text-[10px] text-amber-300/60">눌러서 앞면 보기</p>
+              <p className="mt-1 text-center text-[10px] text-stone-400">눌러서 앞면 보기</p>
             </div>
-          </CardFrame>
+          </Paper>
         </motion.div>
       </button>
     </div>
   );
 }
 
-function CardFrame({
+// 종이 질감 + 손으로 그은 듯한 이중 테두리
+function Paper({
   children,
   className = "",
   highlighted,
@@ -108,13 +120,21 @@ function CardFrame({
 }) {
   return (
     <div
-      className={`absolute inset-0 rounded-2xl p-[3px] shadow-xl ${
-        highlighted ? "bg-gradient-to-br from-amber-300 via-yellow-200 to-amber-500" : "bg-gradient-to-br from-amber-700/70 to-amber-900/70"
-      } ${className}`}
+      className={`absolute inset-0 rounded-xl bg-[#fbf7ec] p-4 shadow-[3px_4px_0_#1a1a1a] ${className}`}
     >
-      <div className="h-full w-full rounded-[0.9rem] bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 p-4 ring-1 ring-inset ring-amber-300/30">
-        {children}
-      </div>
+      <div
+        aria-hidden
+        style={{ filter: "url(#sketch)" }}
+        className={`pointer-events-none absolute inset-[2px] rounded-[10px] border-stone-900 ${
+          highlighted ? "border-[4px]" : "border-[2.5px]"
+        }`}
+      />
+      <div
+        aria-hidden
+        style={{ filter: "url(#sketch)" }}
+        className="pointer-events-none absolute inset-[9px] rounded-md border border-stone-800"
+      />
+      <div className="relative h-full">{children}</div>
     </div>
   );
 }

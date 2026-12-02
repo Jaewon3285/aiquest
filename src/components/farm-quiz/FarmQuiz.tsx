@@ -20,6 +20,7 @@ import {
   pickAnimal,
 } from "@/data/farmQuiz";
 import TarotCard, { TarotFace } from "./TarotCard";
+import { AbcArt, AnimalArt, CompassArt, SketchDefs } from "./Illustrations";
 
 type Step =
   | { kind: "intro" }
@@ -85,12 +86,17 @@ export default function FarmQuiz() {
   };
 
   return (
-    <div className="min-h-screen bg-amber-50 flex items-start justify-center p-4 sm:p-8">
+    <div className="min-h-screen bg-[#f3eee1] flex items-start justify-center p-4 sm:p-8">
+      <SketchDefs />
       <div className={`w-full space-y-4 ${step.kind === "result" ? "max-w-4xl" : "max-w-xl"}`}>
         {step.kind === "intro" && (
           <Card>
             <CardContent className="p-8 space-y-5 text-center">
-              <div className="text-5xl">🐖🐴🫏</div>
+              <div className="mx-auto flex h-24 w-72 justify-center">
+                <AnimalArt animal="napoleon" />
+                <AnimalArt animal="boxer" />
+                <AnimalArt animal="benjamin" />
+              </div>
               <h1 className="text-2xl font-bold">동물농장 × ABC 유형 테스트</h1>
               <p className="text-gray-600 leading-relaxed">
                 어느 조직에서든 우리는 『동물농장』의 누군가를 닮아 있습니다.
@@ -197,11 +203,11 @@ type ResultData = {
   mbti: ReturnType<typeof calcMbti>;
 };
 
-function cardFace(info: CardInfo): TarotFace {
+function cardFace(info: CardInfo, art: React.ReactNode): TarotFace {
   return {
     numeral: info.numeral,
     arcana: info.arcana,
-    emoji: info.emoji,
+    art,
     name: info.name,
     tagline: info.tagline,
     keywords: info.keywords,
@@ -215,37 +221,54 @@ function cardFace(info: CardInfo): TarotFace {
   };
 }
 
+const ABC_MODIFIER: Record<Abc, string> = {
+  A: "가치를 앞세우는",
+  B: "이익을 앞세우는",
+  C: "가치와 이익을 함께 보는",
+};
+
 function ResultView({ result, onRestart }: { result: ResultData; onRestart: () => void }) {
   const animalInfo = animals[result.animal];
   const abcInfo = abcTypes[result.abc];
-  const mbtiFace: TarotFace = {
-    numeral: "VII",
-    arcana: "나침반 · The Compass",
-    emoji: "🧭",
-    name: result.mbti.code,
-    tagline: `${mbtiTypes[result.mbti.code]} 성향`,
-    keywords: result.mbti.axes.map((a) => a.letter),
-    sections: result.mbti.axes.map((a) => ({
-      title: mbtiLetters[a.letter].name,
-      text: mbtiLetters[a.letter].text,
-    })),
+  const code = result.mbti.code;
+
+  // 동물 일러스트를 메인으로, ABC와 성향 지표를 한 장에 담은 통합 카드
+  const mainFace: TarotFace = {
+    numeral: animalInfo.numeral,
+    arcana: animalInfo.arcana,
+    art: <AnimalArt animal={result.animal} />,
+    name: `${abcInfo.name} ${animalInfo.name}`,
+    tagline: `${ABC_MODIFIER[result.abc]} ${animalInfo.tagline}`,
+    keywords: [...animalInfo.keywords, ...abcInfo.keywords.slice(0, 1)],
+    badges: [
+      { icon: <AbcArt abc={result.abc} />, text: `${abcInfo.name} · ${abcInfo.tagline}` },
+      { icon: <CompassArt />, text: `${code} · ${mbtiTypes[code]} 성향` },
+    ],
+    sections: [
+      { title: `${animalInfo.name} 성향`, text: animalInfo.description },
+      { title: "스타일", text: animalInfo.style },
+      { title: `${abcInfo.name} 성향`, text: `${abcInfo.description} ${abcInfo.style}` },
+      {
+        title: `${code} 성향 지표`,
+        text: result.mbti.axes.map((a) => mbtiLetters[a.letter].text).join(" "),
+      },
+      { title: "빛나는 순간", text: `${animalInfo.shine}, 그리고 ${abcInfo.shine}` },
+      { title: "에너지가 닳는 순간", text: `${animalInfo.rest}, 또는 ${abcInfo.rest}` },
+      { title: "잘 맞는 환경", text: `${animalInfo.together}. ${abcInfo.together}.` },
+    ],
   };
 
   return (
     <div className="space-y-8">
       <header className="text-center space-y-1">
-        <p className="text-sm text-amber-800/80">오늘의 카드가 펼쳐졌습니다</p>
+        <p className="text-sm text-stone-500">당신의 카드가 펼쳐졌습니다</p>
         <h2 className="text-2xl font-bold">
-          {result.mbti.code} · {abcInfo.name} {animalInfo.name}
+          {code} · {abcInfo.name} {animalInfo.name}
         </h2>
         <p className="text-sm text-gray-600">카드를 눌러 뒤집으면 자세한 내용이 나옵니다.</p>
       </header>
 
-      <div className="grid gap-6 sm:grid-cols-3">
-        <TarotCard face={cardFace(animalInfo)} label="나의 동물" highlighted />
-        <TarotCard face={cardFace(abcInfo)} label="나의 ABC" highlighted />
-        <TarotCard face={mbtiFace} label="나의 성향 지표" highlighted />
-      </div>
+      <TarotCard face={mainFace} highlighted size="lg" />
 
       <section className="rounded-xl bg-white/70 p-5 space-y-2">
         <h3 className="font-semibold">내 점수</h3>
@@ -270,10 +293,10 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
         <h3 className="text-center font-semibold">전체 카드 둘러보기</h3>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {(Object.keys(animals) as Animal[]).map((a) => (
-            <TarotCard key={a} face={cardFace(animals[a])} highlighted={a === result.animal} />
+            <TarotCard key={a} face={cardFace(animals[a], <AnimalArt animal={a} />)} highlighted={a === result.animal} />
           ))}
           {(Object.keys(abcTypes) as Abc[]).map((k) => (
-            <TarotCard key={k} face={cardFace(abcTypes[k])} highlighted={k === result.abc} />
+            <TarotCard key={k} face={cardFace(abcTypes[k], <AbcArt abc={k} />)} highlighted={k === result.abc} />
           ))}
         </div>
       </section>
