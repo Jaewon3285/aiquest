@@ -115,13 +115,13 @@ export const animalQuestions: AnimalQuestion[] = [
 ];
 
 export const abcStatements: AbcStatement[] = [
-  { id: "v1", axis: "value", text: "이익이 되더라도 옳지 않은 일이면 하지 않는다." },
+  { id: "v1", axis: "value", text: "이익이 되더라도 내 신념과 맞지 않으면 하지 않는다." },
   { id: "i1", axis: "interest", text: "기회가 오면 내 몫을 챙기는 것이 먼저다." },
-  { id: "v2", axis: "value", text: "손해를 보더라도 원칙을 지키는 사람이 존경스럽다." },
+  { id: "v2", axis: "value", text: "손해를 보더라도 원칙을 지키는 선택에 마음이 끌린다." },
   { id: "i2", axis: "interest", text: "이상보다 현실적인 성과와 안정이 더 중요하다." },
-  { id: "v3", axis: "value", text: "어떤 조직이든 내가 믿는 가치가 지켜지는지가 가장 중요하다." },
+  { id: "v3", axis: "value", text: "어떤 조직이든 내가 믿는 가치가 이어지는지가 가장 중요하다." },
   { id: "i3", axis: "interest", text: "선택할 때 나에게 돌아올 이익과 손해를 꼼꼼히 따진다." },
-  { id: "v4", axis: "value", text: "나와 상관없는 일이어도 불의를 보면 마음이 불편하다." },
+  { id: "v4", axis: "value", text: "나와 상관없는 일이어도 공동체의 가치가 흔들리면 신경이 쓰인다." },
   { id: "i4", axis: "interest", text: "내가 속한 쪽의 이익이 걸렸다면 원칙보다 결과가 중요하다." },
 ];
 
@@ -185,101 +185,165 @@ export function calcMbti(answers: Record<string, number>) {
 
 export const LIKERT_LABELS = ["전혀 아니다", "아니다", "보통", "그렇다", "매우 그렇다"];
 
-export interface AnimalInfo {
+export interface CardInfo {
+  numeral: string; // 카드 번호 (로마 숫자)
+  arcana: string; // 타로풍 카드 이름
   name: string;
   emoji: string;
   tagline: string;
+  keywords: string[];
   description: string;
-  strength: string;
-  weakness: string;
+  style: string; // 행동 스타일
+  shine: string; // 빛나는 순간
+  rest: string; // 에너지가 닳는 순간
+  together: string; // 잘 맞는 환경
 }
+
+export type AnimalInfo = CardInfo;
 
 export const animals: Record<Animal, AnimalInfo> = {
   napoleon: {
+    numeral: "I",
+    arcana: "황제 · The Sovereign",
     name: "나폴레옹",
-    emoji: "🐖",
-    tagline: "판을 쥐고 결정하는 권력형",
+    emoji: "🐗",
+    tagline: "판을 읽고 결정하는 지휘형",
+    keywords: ["결단", "주도", "구조화"],
     description:
-      "방향을 정하고 밀어붙이는 데 거리낌이 없습니다. 자리가 사람을 바꾼다는 점에서 가장 조심해야 하는 유형이기도 합니다.",
-    strength: "결단력과 추진력",
-    weakness: "권력에 익숙해질수록 비판이 들리지 않게 됩니다",
+      "방향을 정하고 판을 짜는 데 익숙합니다. 모호한 상황에서도 기준을 세워 사람들이 움직일 수 있게 만듭니다.",
+    style: "먼저 구조를 잡고, 역할을 나누고, 속도를 냅니다.",
+    shine: "마감이 임박했거나 아무도 결정하지 못해 멈춰 있을 때",
+    rest: "결정권이 없는 채로 오래 기다려야 할 때",
+    together: "명확한 목표와 책임선이 있는 팀",
   },
   snowball: {
+    numeral: "II",
+    arcana: "별 · The Star",
     name: "스노볼",
     emoji: "🐷",
-    tagline: "원칙을 말하는 이상주의 개혁가",
+    tagline: "처음 세운 뜻을 놓지 않는 개혁형",
+    keywords: ["이상", "문제 제기", "원칙"],
     description:
-      "처음 세운 목표를 잊지 않고 문제를 공개적으로 제기합니다. 옳은 말을 하다 조직에서 밀려나기 쉽습니다.",
-    strength: "원칙과 문제의식",
-    weakness: "현실적인 힘의 균형을 놓치기 쉽습니다",
+      "왜 이 일을 하는지를 끝까지 묻습니다. 처음 세운 목표가 흐려지는 순간을 가장 먼저 알아차립니다.",
+    style: "근거와 원칙을 들고 공개적으로 질문하고 제안합니다.",
+    shine: "새 판을 설계하거나 방향을 다시 잡아야 할 때",
+    rest: "취지에 대한 대화 없이 일이 흘러갈 때",
+    together: "토론이 열려 있고 변화에 열린 조직",
   },
   squealer: {
+    numeral: "III",
+    arcana: "마법사 · The Magician",
     name: "스퀼러",
     emoji: "📣",
-    tagline: "말로 분위기를 만드는 해설가",
+    tagline: "말로 길을 열어 주는 해설형",
+    keywords: ["설득", "언어", "연결"],
     description:
-      "복잡한 상황을 그럴듯하게 정리해 설명하고 사람들을 설득합니다. 말의 힘이 큰 만큼 무엇을 위해 쓰는지가 중요합니다.",
-    strength: "설득력과 정보 전달력",
-    weakness: "설명이 어느새 변명이 되기도 합니다",
+      "복잡한 상황을 이해하기 쉬운 이야기로 바꿔 전달합니다. 서로 다른 입장을 하나의 문장으로 묶어 내는 재주가 있습니다.",
+    style: "정보를 모아 맥락을 붙이고 사람들 앞에서 정리합니다.",
+    shine: "의견이 갈려 번역과 중재가 필요할 때",
+    rest: "말할 기회 없이 지시만 전달해야 할 때",
+    together: "소통과 발표, 기획이 많은 환경",
   },
   boxer: {
+    numeral: "IV",
+    arcana: "힘 · Strength",
     name: "복서",
     emoji: "🐴",
-    tagline: "묵묵히 일하는 헌신형",
+    tagline: "묵묵히 끝까지 해내는 헌신형",
+    keywords: ["성실", "책임", "지구력"],
     description:
-      "\"내가 더 열심히 하겠다\"가 입버릇입니다. 조직이 가장 믿고 맡기는 사람이지만 가장 쉽게 소진되기도 합니다.",
-    strength: "성실함과 책임감",
-    weakness: "자신의 몫을 요구하는 데 서툽니다",
+      "\"내가 더 하겠다\"가 입버릇입니다. 조직의 바닥을 단단하게 받치는 사람이며, 약속한 일은 끝까지 합니다.",
+    style: "말보다 행동으로, 맡은 일을 꾸준히 해냅니다.",
+    shine: "누군가 꾸준히 해야 하는 긴 레이스에서",
+    rest: "노력의 몫이 보이지 않거나 쉴 틈이 없을 때",
+    together: "역할이 분명하고 기여를 알아봐 주는 팀",
   },
   benjamin: {
+    numeral: "V",
+    arcana: "은둔자 · The Hermit",
     name: "벤자민",
     emoji: "🫏",
-    tagline: "한 발 떨어져 지켜보는 관찰자",
+    tagline: "한 발 떨어져 읽어내는 관찰형",
+    keywords: ["통찰", "거리 두기", "장기 시야"],
     description:
-      "모든 것을 보고 있지만 쉽게 나서지 않습니다. 통찰은 깊지만 때로는 침묵이 방관으로 읽힙니다.",
-    strength: "통찰과 거리 두기",
-    weakness: "정작 필요한 순간에 움직이지 않습니다",
+      "한 걸음 물러나 전체 흐름을 봅니다. 쉽게 흥분하지 않고 오래 지켜본 사람의 감각으로 판세를 읽습니다.",
+    style: "많이 보고 적게 말하며, 필요한 순간에 짧게 짚습니다.",
+    shine: "혼란 속에서 흐름과 패턴을 읽어야 할 때",
+    rest: "즉각적인 입장 표명을 계속 요구받을 때",
+    together: "각자의 속도를 존중하는 느슨하고 깊은 관계",
   },
   sheep: {
+    numeral: "VI",
+    arcana: "운명의 수레바퀴 · Wheel of Fortune",
     name: "양떼",
     emoji: "🐑",
-    tagline: "흐름을 따라 함께 가는 동조형",
+    tagline: "흐름과 함께 가는 어울림형",
+    keywords: ["조화", "공감대", "안정"],
     description:
-      "분위기와 다수의 방향에 잘 맞추고 공동체를 부드럽게 유지합니다. 구호를 따라 하다 보면 생각이 멈출 수 있습니다.",
-    strength: "협조성과 안정감",
-    weakness: "흐름이 틀렸을 때도 따라가기 쉽습니다",
+      "분위기와 다수의 방향을 잘 읽고 맞춰 갑니다. 공동체가 같은 속도로 움직일 수 있도록 완충 역할을 합니다.",
+    style: "주변과 보조를 맞추며 합의된 방향으로 부드럽게 움직입니다.",
+    shine: "함께 호흡을 맞춰야 하는 단체전과 행사",
+    rest: "혼자 입장을 정해 홀로 서야 할 때",
+    together: "소속감이 있고 서로를 챙기는 공동체",
   },
 };
 
-export interface AbcInfo {
-  label: string;
-  title: string;
-  description: string;
-  advice: string;
-}
+export type AbcInfo = CardInfo;
 
 export const abcTypes: Record<Abc, AbcInfo> = {
   A: {
-    label: "A형",
-    title: "가치를 앞세우는",
+    numeral: "A",
+    arcana: "불꽃 · Wands",
+    name: "A형",
+    emoji: "🔥",
+    tagline: "가치를 앞세우는 신념형",
+    keywords: ["의미", "신념", "일관성"],
     description:
-      "행동의 기준이 옳음과 가치입니다. 이익이 걸려 있어도 원칙에 어긋나면 마음이 불편합니다.",
-    advice: "가치를 지키되 현실의 이해관계도 외면하지 않을 때 더 멀리 갑니다.",
+      "행동의 기준이 의미와 가치입니다. 이익이 걸려 있어도 내 신념과 맞는지를 먼저 따집니다.",
+    style: "이게 무엇을 위한 일인지 확인한 뒤 움직입니다.",
+    shine: "가치가 분명한 일에 몰입할 때",
+    rest: "의미 없이 결과만 요구받을 때",
+    together: "미션과 방향이 분명한 조직",
   },
   B: {
-    label: "B형",
-    title: "이익을 앞세우는",
+    numeral: "B",
+    arcana: "금화 · Pentacles",
+    name: "B형",
+    emoji: "🪙",
+    tagline: "이익을 앞세우는 현실형",
+    keywords: ["생존", "성과", "안정"],
     description:
-      "행동의 기준이 나와 내 쪽의 이익, 생존입니다. 선악의 문제가 아니라 대부분의 사람에게 자연스러운 기본 성향입니다.",
-    advice: "이익을 따지되 옳은지 한 번 더 생각하는 습관이 오래 신뢰를 쌓습니다.",
+      "행동의 기준이 나와 내 쪽의 이익, 안정입니다. 사람이라면 누구나 가진 기본 동기이며 현실을 단단히 붙잡는 힘입니다.",
+    style: "얻는 것과 드는 것을 따져 효율적으로 움직입니다.",
+    shine: "자원을 배분하고 성과를 만들어야 할 때",
+    rest: "이익의 기준 없이 모호하게 일이 흘러갈 때",
+    together: "보상과 성장이 분명한 환경",
   },
   C: {
-    label: "C형",
-    title: "가치와 이익을 함께 보는",
+    numeral: "C",
+    arcana: "절제 · Temperance",
+    name: "C형",
+    emoji: "⚖️",
+    tagline: "가치와 이익이 겹치는 교집합형",
+    keywords: ["균형", "현실 감각", "조율"],
     description:
-      "A와 B의 교집합입니다. 가치를 추구하면서도 생존해야 한다는 현실 감각을 함께 갖고 있습니다.",
-    advice: "균형이 강점이지만, 어느 쪽도 선택하지 못하는 모호함으로 흐르지 않도록 주의하세요.",
+      "A와 B가 겹치는 교집합입니다. 뜻을 품으면서도 생존해야 한다는 현실 감각을 함께 갖고 있습니다.",
+    style: "가치와 이익의 접점을 찾아 둘을 함께 만족시키는 길을 찾습니다.",
+    shine: "서로 다른 입장 사이에서 접점을 만들 때",
+    rest: "한쪽 입장을 선택하라고 요구받을 때",
+    together: "다양한 입장이 공존하는 팀",
   },
+};
+
+export const mbtiLetters: Record<MbtiLetter, { name: string; text: string }> = {
+  E: { name: "외향(E)", text: "사람들 속에서 에너지를 얻고 밖으로 표현하며 생각합니다." },
+  I: { name: "내향(I)", text: "혼자만의 시간에 에너지를 채우고 안에서 생각을 정리합니다." },
+  S: { name: "감각(S)", text: "구체적인 사실과 경험, 검증된 방식을 신뢰합니다." },
+  N: { name: "직관(N)", text: "의미와 가능성, 흐름을 먼저 읽고 새로운 연결을 찾습니다." },
+  T: { name: "사고(T)", text: "기준과 논리를 중심으로 판단하는 편입니다." },
+  F: { name: "감정(F)", text: "사람과 관계, 마음의 결을 중심으로 판단하는 편입니다." },
+  J: { name: "판단(J)", text: "계획과 마감을 정하고 정리된 상태에서 편안함을 느낍니다." },
+  P: { name: "인식(P)", text: "상황에 맞게 유연하게 바꾸며 열어 둔 채로 움직입니다." },
 };
 
 export interface Scores {
