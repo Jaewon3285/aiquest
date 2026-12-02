@@ -279,7 +279,7 @@ function Scale() {
   );
 }
 
-export function CompassArt() {
+function CompassSvg() {
   return (
     <Frame label="나침반">
       <circle cx="100" cy="104" r="64" fill="#f1efe8" />
@@ -293,7 +293,7 @@ export function CompassArt() {
   );
 }
 
-export function AnimalArt({ animal }: { animal: Animal }) {
+function AnimalSvg({ animal }: { animal: Animal }) {
   switch (animal) {
     case "napoleon":
       return <Napoleon />;
@@ -310,8 +310,39 @@ export function AnimalArt({ animal }: { animal: Animal }) {
   }
 }
 
-export function AbcArt({ abc }: { abc: Abc }) {
+function AbcSvg({ abc }: { abc: Abc }) {
   if (abc === "A") return <Flame />;
   if (abc === "B") return <Coin />;
   return <Scale />;
+}
+
+/* ---------- 외부 그림 파일 우선, 없으면 SVG ---------- */
+// public/farm/ 에 아래 이름의 PNG를 넣으면 자동으로 그 그림을 씁니다.
+//   napoleon.png snowball.png squealer.png boxer.png benjamin.png sheep.png
+//   abc-a.png abc-b.png abc-c.png compass.png
+
+function ImageOr({ name, alt, fallback }: { name: string; alt: string; fallback: React.ReactNode }) {
+  const [failed, setFailed] = React.useState(false);
+  if (failed) return <>{fallback}</>;
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}farm/${name}.png`}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className="h-full w-full object-contain"
+      draggable={false}
+    />
+  );
+}
+
+export function AnimalArt({ animal }: { animal: Animal }) {
+  return <ImageOr name={animal} alt={animal} fallback={<AnimalSvg animal={animal} />} />;
+}
+
+export function AbcArt({ abc }: { abc: Abc }) {
+  return <ImageOr name={`abc-${abc.toLowerCase()}`} alt={`${abc}형`} fallback={<AbcSvg abc={abc} />} />;
+}
+
+export function CompassArt() {
+  return <ImageOr name="compass" alt="나침반" fallback={<CompassSvg />} />;
 }
