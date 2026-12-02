@@ -12,6 +12,12 @@ import {
   calcMbti,
   calcScores,
   mbtiLetters,
+  big5Statements,
+  big5Traits,
+  big5Pole,
+  big5Text,
+  calcBig5,
+  type Big5Result,
   mbtiStatements,
   mbtiTypes,
   type Abc,
@@ -27,6 +33,7 @@ type Step =
   | { kind: "animal"; index: number }
   | { kind: "abc"; index: number }
   | { kind: "mbti"; index: number }
+  | { kind: "big5"; index: number }
   | { kind: "result" };
 
 const ABC_END = animalQuestions.length + abcStatements.length;
@@ -37,6 +44,8 @@ export default function FarmQuiz() {
   const [animalAnswers, setAnimalAnswers] = useState<Record<string, Animal>>({});
   const [abcAnswers, setAbcAnswers] = useState<Record<string, number>>({});
   const [mbtiAnswers, setMbtiAnswers] = useState<Record<string, number>>({});
+  const [big5Answers, setBig5Answers] = useState<Record<string, number>>({});
+  const big5Done = Object.keys(big5Answers).length === big5Statements.length;
 
   const answered =
     step.kind === "animal"
@@ -57,13 +66,15 @@ export default function FarmQuiz() {
       animal: pickAnimal(animalAnswers, scores),
       abc: pickAbc(scores),
       mbti: calcMbti(mbtiAnswers),
+      big5: big5Done ? calcBig5(big5Answers) : null,
     };
-  }, [step, animalAnswers, abcAnswers, mbtiAnswers]);
+  }, [step, animalAnswers, abcAnswers, mbtiAnswers, big5Answers, big5Done]);
 
   const restart = () => {
     setAnimalAnswers({});
     setAbcAnswers({});
     setMbtiAnswers({});
+    setBig5Answers({});
     setStep({ kind: "intro" });
   };
 
@@ -83,6 +94,21 @@ export default function FarmQuiz() {
     setMbtiAnswers((prev) => ({ ...prev, [sid]: score }));
     if (index + 1 < mbtiStatements.length) setStep({ kind: "mbti", index: index + 1 });
     else setStep({ kind: "result" });
+  };
+
+  const chooseBig5 = (sid: string, score: number, index: number) => {
+    setBig5Answers((prev) => ({ ...prev, [sid]: score }));
+    if (index + 1 < big5Statements.length) setStep({ kind: "big5", index: index + 1 });
+    else {
+      setStep({ kind: "result" });
+      window.scrollTo({ top: 0 });
+    }
+  };
+
+  const startBig5 = () => {
+    setBig5Answers({});
+    setStep({ kind: "big5", index: 0 });
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -190,7 +216,36 @@ export default function FarmQuiz() {
           </Card>
         )}
 
-        {step.kind === "result" && result && <ResultView result={result} onRestart={restart} />}
+        {step.kind === "big5" && (
+          <>
+            <Progress value={(step.index / big5Statements.length) * 100} />
+            <p className="text-sm text-gray-500 text-right">
+              빅5 {step.index + 1} / {big5Statements.length}
+            </p>
+            <Card>
+              <CardContent className="p-6 space-y-4">
+                <p className="text-xs text-gray-500">평소의 나와 얼마나 비슷한가요? (빅5 문항)</p>
+                <h2 className="text-lg font-semibold">{big5Statements[step.index].text}</h2>
+                <div className="grid grid-cols-5 gap-2">
+                  {LIKERT_LABELS.map((label, i) => (
+                    <Button
+                      key={label}
+                      variant="outline"
+                      className="h-auto whitespace-normal px-1 py-3 text-xs"
+                      onClick={() => chooseBig5(big5Statements[step.index].id, i + 1, step.index)}
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </>
+        )}
+
+        {step.kind === "result" && result && (
+          <ResultView result={result} onRestart={restart} onStartBig5={startBig5} />
+        )}
       </div>
     </div>
   );
@@ -201,6 +256,7 @@ type ResultData = {
   animal: Animal;
   abc: Abc;
   mbti: ReturnType<typeof calcMbti>;
+  big5: Big5Result[] | null;
 };
 
 function cardFace(info: CardInfo, art: React.ReactNode): TarotFace {
@@ -227,7 +283,15 @@ const ABC_MODIFIER: Record<Abc, string> = {
   C: "가치와 이익을 함께 보는",
 };
 
-function ResultView({ result, onRestart }: { result: ResultData; onRestart: () => void }) {
+function ResultView({
+  result,
+  onRestart,
+  onStartBig5,
+}: {
+  result: ResultData;
+  onRestart: () => void;
+  onStartBig5: () => void;
+}) {
   const animalInfo = animals[result.animal];
   const abcInfo = abcTypes[result.abc];
   const code = result.mbti.code;
@@ -255,6 +319,16 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
       { title: "빛나는 순간", text: `${animalInfo.shine}, 그리고 ${abcInfo.shine}` },
       { title: "에너지가 닳는 순간", text: `${animalInfo.rest}, 또는 ${abcInfo.rest}` },
       { title: "잘 맞는 환경", text: `${animalInfo.together}. ${abcInfo.together}.` },
+      ...(result.big5
+        ? [
+            {
+              title: "빅5 성향",
+              text: result.big5
+                .map((r) => `${big5Traits[r.trait].name}: ${big5Pole(r)}`)
+                .join(" · "),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -269,6 +343,47 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
       </header>
 
       <TarotCard face={mainFace} highlighted size="lg" />
+
+      {result.big5 ? (
+        <section className="rounded-xl bg-white/70 p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="font-semibold">빅5 성향</h3>
+            <button className="text-xs text-stone-500 underline" onClick={onStartBig5}>
+              다시 하기
+            </button>
+          </div>
+          {result.big5.map((r) => (
+            <div key={r.trait} className="space-y-1">
+              <div className="flex items-baseline justify-between text-sm">
+                <span className="font-medium">
+                  {big5Traits[r.trait].name} <span className="text-stone-400">({r.trait})</span>
+                </span>
+                <span className="text-stone-600">{big5Pole(r)}</span>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] text-stone-500">
+                <span className="w-20 text-right">{big5Traits[r.trait].low}</span>
+                <div className="flex-1">
+                  <Progress value={r.score * 100} />
+                </div>
+                <span className="w-20">{big5Traits[r.trait].high}</span>
+              </div>
+              <p className="text-sm text-stone-700">{big5Text(r)}</p>
+            </div>
+          ))}
+          <p className="text-xs text-gray-400">
+            공개 도메인 성격 문항(IPIP)의 단축형(Mini-IPIP 20문항)을 번역해 쓴 참고용 결과입니다.
+            어느 쪽 끝도 더 낫거나 못하지 않습니다.
+          </p>
+        </section>
+      ) : (
+        <section className="rounded-xl border-2 border-dashed border-stone-400 bg-white/60 p-5 text-center space-y-2">
+          <h3 className="font-semibold">빅5 성향도 알아볼까요?</h3>
+          <p className="text-sm text-stone-600">
+            개방성 · 성실성 · 외향성 · 친화성 · 정서 민감성, 다섯 가지 축으로 나를 봅니다.
+          </p>
+          <Button onClick={onStartBig5}>빅5 테스트 하기 (20문항 · 약 2분)</Button>
+        </section>
+      )}
 
       <section className="rounded-xl bg-white/70 p-5 space-y-2">
         <h3 className="font-semibold">내 점수</h3>

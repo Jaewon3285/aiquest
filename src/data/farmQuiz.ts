@@ -399,3 +399,115 @@ export function pickAbc({ value, interest }: Pick<Scores, "value" | "interest">)
   if (value >= 0.5 && interest >= 0.5) return "C";
   return value >= interest ? "A" : "B";
 }
+
+/* ---------- 빅5 (Mini-IPIP 20문항, 공개 도메인 IPIP 문항의 자체 번역) ---------- */
+
+export type Big5Trait = "O" | "C" | "E" | "A" | "N";
+
+export interface Big5Statement {
+  id: string;
+  trait: Big5Trait;
+  keyed: 1 | -1; // -1이면 역채점
+  text: string;
+}
+
+export const big5Statements: Big5Statement[] = [
+  { id: "b1", trait: "E", keyed: 1, text: "모임에서 분위기를 띄우는 편이다." },
+  { id: "b2", trait: "A", keyed: 1, text: "다른 사람의 감정에 공감한다." },
+  { id: "b3", trait: "C", keyed: 1, text: "해야 할 일은 바로 처리한다." },
+  { id: "b4", trait: "N", keyed: 1, text: "기분 변화가 잦은 편이다." },
+  { id: "b5", trait: "O", keyed: 1, text: "상상력이 풍부하다." },
+  { id: "b6", trait: "E", keyed: -1, text: "말을 많이 하지 않는 편이다." },
+  { id: "b7", trait: "A", keyed: -1, text: "다른 사람의 고민에는 크게 관심이 가지 않는다." },
+  { id: "b8", trait: "C", keyed: -1, text: "물건을 제자리에 두는 것을 자주 잊는다." },
+  { id: "b9", trait: "N", keyed: -1, text: "대부분의 시간 동안 느긋하다." },
+  { id: "b10", trait: "O", keyed: -1, text: "추상적인 개념에는 관심이 가지 않는다." },
+  { id: "b11", trait: "E", keyed: 1, text: "모임에서 여러 사람과 두루 이야기한다." },
+  { id: "b12", trait: "A", keyed: 1, text: "다른 사람의 감정을 함께 느낀다." },
+  { id: "b13", trait: "C", keyed: 1, text: "정돈된 상태를 좋아한다." },
+  { id: "b14", trait: "N", keyed: 1, text: "작은 일에도 마음이 쉽게 흔들린다." },
+  { id: "b15", trait: "O", keyed: -1, text: "추상적인 개념은 이해하기 어렵다." },
+  { id: "b16", trait: "E", keyed: -1, text: "주로 뒤쪽에 조용히 머무는 편이다." },
+  { id: "b17", trait: "A", keyed: -1, text: "다른 사람에게 별로 관심이 없는 편이다." },
+  { id: "b18", trait: "C", keyed: -1, text: "일을 어수선하게 벌여 놓곤 한다." },
+  { id: "b19", trait: "N", keyed: -1, text: "울적함을 느끼는 일이 드물다." },
+  { id: "b20", trait: "O", keyed: -1, text: "상상력이 풍부한 편은 아니다." },
+];
+
+// 양 끝 모두 중립적으로 서술 (높고 낮음에 우열 없음)
+export const big5Traits: Record<
+  Big5Trait,
+  { name: string; low: string; high: string; lowText: string; highText: string; midText: string }
+> = {
+  O: {
+    name: "개방성",
+    low: "익숙한 길",
+    high: "새로운 길",
+    lowText: "검증되고 익숙한 방식에서 안정감과 깊이를 찾습니다.",
+    highText: "새로운 생각과 경험, 상상 속에서 에너지를 얻습니다.",
+    midText: "익숙함과 새로움 사이를 상황에 맞게 오갑니다.",
+  },
+  C: {
+    name: "성실성",
+    low: "즉흥과 유연",
+    high: "계획과 정돈",
+    lowText: "계획에 묶이기보다 흐름에 맞춰 유연하게 움직입니다.",
+    highText: "계획을 세우고 정돈된 상태로 차근차근 해 나갑니다.",
+    midText: "필요할 때는 계획적으로, 평소에는 유연하게 움직입니다.",
+  },
+  E: {
+    name: "외향성",
+    low: "조용한 집중",
+    high: "활발한 교류",
+    lowText: "조용한 환경에서 깊이 집중하며 에너지를 채웁니다.",
+    highText: "사람들과 어울리고 교류하며 에너지를 얻습니다.",
+    midText: "혼자의 시간과 함께하는 시간을 고르게 즐깁니다.",
+  },
+  A: {
+    name: "친화성",
+    low: "독립적 판단",
+    high: "공감과 협력",
+    lowText: "분위기에 휩쓸리기보다 스스로의 기준으로 판단합니다.",
+    highText: "다른 사람의 마음을 살피며 함께 가는 길을 찾습니다.",
+    midText: "공감과 독립적인 판단 사이에서 균형을 잡습니다.",
+  },
+  N: {
+    name: "정서 민감성",
+    low: "차분한 안정",
+    high: "섬세한 반응",
+    lowText: "감정의 파도가 잔잔해 흔들림 없이 상황을 받아들입니다.",
+    highText: "작은 변화도 섬세하게 감지하고 깊이 느낍니다.",
+    midText: "상황에 따라 차분하기도, 섬세하게 반응하기도 합니다.",
+  },
+};
+
+export const big5Order: Big5Trait[] = ["O", "C", "E", "A", "N"];
+
+export interface Big5Result {
+  trait: Big5Trait;
+  score: number; // 0~1
+  level: "low" | "mid" | "high";
+}
+
+export function calcBig5(answers: Record<string, number>): Big5Result[] {
+  return big5Order.map((trait) => {
+    const items = big5Statements.filter((s) => s.trait === trait);
+    const raw = items.reduce((acc, s) => {
+      const v = answers[s.id] ?? 3;
+      return acc + (s.keyed === 1 ? v : 6 - v);
+    }, 0); // 4~20
+    const score = (raw - items.length) / (items.length * 4);
+    const level = score >= 0.6 ? "high" : score <= 0.4 ? "low" : "mid";
+    return { trait, score, level };
+  });
+}
+
+export function big5Text(r: Big5Result) {
+  const t = big5Traits[r.trait];
+  return r.level === "high" ? t.highText : r.level === "low" ? t.lowText : t.midText;
+}
+
+export function big5Pole(r: Big5Result) {
+  const t = big5Traits[r.trait];
+  return r.level === "high" ? t.high : r.level === "low" ? t.low : `${t.low}·${t.high} 균형`;
+}
