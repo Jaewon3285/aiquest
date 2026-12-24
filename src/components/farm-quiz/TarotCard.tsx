@@ -99,7 +99,7 @@ export default function TarotCard({ face, label, highlighted, size = "md" }: Pro
                 {face.sections.map((s) => (
                   <section key={s.title}>
                     <h4 className="text-[11px] font-bold tracking-wide text-stone-500">{s.title}</h4>
-                    <p>{s.text}</p>
+                    <p className="whitespace-pre-line">{s.text}</p>
                   </section>
                 ))}
               </div>

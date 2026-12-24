@@ -263,6 +263,9 @@ function cardFace(info: CardInfo, art: React.ReactNode): TarotFace {
     keywords: info.keywords,
     sections: [
       ...(info.origin ? [{ title: `원작 속 모습 · ${info.species}`, text: info.origin }] : []),
+      ...(info.role ? [{ title: "조직에서 맡는 기능", text: info.role }] : []),
+      ...(info.strengths ? [{ title: "장점", text: info.strengths.map((x) => `· ${x}`).join("\n") }] : []),
+      ...(info.cautions ? [{ title: "조심하면 좋은 점", text: info.cautions.map((x) => `· ${x}`).join("\n") }] : []),
       { title: "성향", text: info.description },
       { title: "스타일", text: info.style },
       { title: "빛나는 순간", text: info.shine },
@@ -301,6 +304,13 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
         ? [{ title: `원작 속 모습 · ${animalInfo.species}`, text: animalInfo.origin }]
         : []),
       { title: `${animalInfo.name} 성향`, text: animalInfo.description },
+      ...(animalInfo.role ? [{ title: "조직에서 맡는 기능", text: animalInfo.role }] : []),
+      ...(animalInfo.strengths
+        ? [{ title: "장점", text: animalInfo.strengths.map((x) => `· ${x}`).join("\n") }]
+        : []),
+      ...(animalInfo.cautions
+        ? [{ title: "조심하면 좋은 점", text: animalInfo.cautions.map((x) => `· ${x}`).join("\n") }]
+        : []),
       { title: "스타일", text: animalInfo.style },
       { title: `${abcInfo.name} 성향`, text: `${abcInfo.description} ${abcInfo.style}` },
       {
@@ -334,6 +344,36 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
       </header>
 
       <TarotCard face={mainFace} highlighted size="lg" />
+
+      {animalInfo.strengths && animalInfo.cautions && (
+        <section className="rounded-xl bg-white/70 p-5 space-y-3">
+          <h3 className="font-semibold">
+            {animalInfo.name}({animalInfo.species})의 장점과 조심하면 좋은 점
+          </h3>
+          {animalInfo.role && <p className="text-sm text-stone-600">조직에서 맡는 기능: {animalInfo.role}</p>}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <h4 className="mb-1 text-sm font-semibold text-stone-700">장점</h4>
+              <ul className="space-y-1 text-sm text-stone-800">
+                {animalInfo.strengths.map((x) => (
+                  <li key={x}>· {x}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-1 text-sm font-semibold text-stone-700">조심하면 좋은 점</h4>
+              <ul className="space-y-1 text-sm text-stone-800">
+                {animalInfo.cautions.map((x) => (
+                  <li key={x}>· {x}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="text-xs text-stone-400">
+            조심하면 좋은 점은 단점이 아니라, 같은 성향이 지나치거나 환경이 맞지 않을 때 나타나기 쉬운 모습입니다.
+          </p>
+        </section>
+      )}
 
       {result.big5 && (
         <section className="rounded-xl bg-white/70 p-5 space-y-4">
