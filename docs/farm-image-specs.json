@@ -1,0 +1,81 @@
+{
+  "output_dir": "public/farm",
+  "size": "1024x1024",
+  "format": "png",
+  "background": "transparent (fallback: #FBF7EC)",
+  "style_suffix": "Style: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic.",
+  "generation_order": [
+    "napoleon.png",
+    "snowball.png",
+    "squealer.png",
+    "boxer.png",
+    "benjamin.png",
+    "sheep.png",
+    "abc-a.png",
+    "abc-b.png",
+    "abc-c.png",
+    "compass.png"
+  ],
+  "images": [
+    {
+      "file": "napoleon.png",
+      "card": "I 나폴레옹",
+      "prompt": "A chubby pink pig standing upright, wearing a small slightly crooked golden crown and a\nshort red cape. One eyebrow raised, half-closed deadpan eyes, calmly pointing forward with\none hoof as if deciding where everyone should go. Tiny motion lines near the hoof.",
+      "full_prompt": "A chubby pink pig standing upright, wearing a small slightly crooked golden crown and a\nshort red cape. One eyebrow raised, half-closed deadpan eyes, calmly pointing forward with\none hoof as if deciding where everyone should go. Tiny motion lines near the hoof.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "snowball.png",
+      "card": "II 스노볼",
+      "prompt": "A light pink pig standing upright with big shiny earnest eyes, holding up a small flag with\na yellow star on it, mouth slightly open as if about to propose an idea. A few small\nsparkle marks around its head.",
+      "full_prompt": "A light pink pig standing upright with big shiny earnest eyes, holding up a small flag with\na yellow star on it, mouth slightly open as if about to propose an idea. A few small\nsparkle marks around its head.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "squealer.png",
+      "card": "III 스퀼러",
+      "prompt": "A small round pink pig holding a white megaphone up to its snout, dot eyes, very\nmatter-of-fact expression. Three curved sound lines coming out of the megaphone.",
+      "full_prompt": "A small round pink pig holding a white megaphone up to its snout, dot eyes, very\nmatter-of-fact expression. Three curved sound lines coming out of the megaphone.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "boxer.png",
+      "card": "IV 복서",
+      "prompt": "A sturdy brown work horse walking forward, carrying a cardboard box tied on its back,\nwearing a red headband. Determined straight eyebrows, two small sweat drops flying off\nits head. Earnest, hard-working mood.",
+      "full_prompt": "A sturdy brown work horse walking forward, carrying a cardboard box tied on its back,\nwearing a red headband. Determined straight eyebrows, two small sweat drops flying off\nits head. Earnest, hard-working mood.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "benjamin.png",
+      "card": "V 벤자민",
+      "prompt": "An old grey donkey with very long upright ears, sitting down calmly. Half-closed\nexpressionless eyes, mouth a flat line. A small speech bubble next to it containing only\nthree dots (…), drawn as dots not text.",
+      "full_prompt": "An old grey donkey with very long upright ears, sitting down calmly. Half-closed\nexpressionless eyes, mouth a flat line. A small speech bubble next to it containing only\nthree dots (…), drawn as dots not text.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "sheep.png",
+      "card": "VI 양떼",
+      "prompt": "Three fluffy white sheep with black faces standing in a row, the front one larger and the\ntwo behind smaller. All three have identical blank white dot eyes and look in the same\ndirection. A small wavy line near them suggesting they are bleating in unison.",
+      "full_prompt": "Three fluffy white sheep with black faces standing in a row, the front one larger and the\ntwo behind smaller. All three have identical blank white dot eyes and look in the same\ndirection. A small wavy line near them suggesting they are bleating in unison.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "abc-a.png",
+      "card": "A형",
+      "prompt": "A single orange flame character with a smaller yellow inner flame, two tiny black dot eyes\non the inner flame, calm and steady expression.",
+      "full_prompt": "A single orange flame character with a smaller yellow inner flame, two tiny black dot eyes\non the inner flame, calm and steady expression.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "abc-b.png",
+      "card": "B형",
+      "prompt": "A single round gold coin character with half-closed deadpan eyes and a flat mouth, one\nsmall sweat drop on its side.",
+      "full_prompt": "A single round gold coin character with half-closed deadpan eyes and a flat mouth, one\nsmall sweat drop on its side.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "abc-c.png",
+      "card": "C형",
+      "prompt": "A simple balance scale perfectly level, a small orange flame sitting on the left pan and a\nsmall gold coin on the right pan, two tiny dot eyes at the top of the scale's pillar.",
+      "full_prompt": "A simple balance scale perfectly level, a small orange flame sitting on the left pan and a\nsmall gold coin on the right pan, two tiny dot eyes at the top of the scale's pillar.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    },
+    {
+      "file": "compass.png",
+      "card": "나침반",
+      "prompt": "A simple round compass seen from the front, red-and-white needle, plain cream face,\nsmall and iconic, no letters.",
+      "full_prompt": "A simple round compass seen from the front, red-and-white needle, plain cream face,\nsmall and iconic, no letters.\n\nStyle: minimalist Korean webtoon doodle. Thin, slightly wobbly black ink pen lines,\nsimple rounded bodies, tiny dot eyes or half-closed deadpan eyes, dry absurd humor,\nsmall sweat drops and simple motion lines. Mostly black-and-white line art with one or\ntwo flat muted accent colors, no shading, no gradients, no texture.\nSingle character, full body, centered, generous empty space around it.\nPlain cream background (#FBF7EC) or transparent. No text, no letters, no border, no frame.\nThe character should look endearing and neutral — not evil, not heroic."
+    }
+  ]
+}
