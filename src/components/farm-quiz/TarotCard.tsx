@@ -6,6 +6,7 @@ export interface TarotFace {
   arcana: string;
   art: React.ReactNode; // 앞면 메인 일러스트
   name: string;
+  species?: string; // 동물 종류 (이름 아래 표시)
   tagline: string;
   keywords: string[];
   badges?: { icon: React.ReactNode; text: string }[]; // 앞면 하단 보조 특징 (ABC, 성향 지표 등)
@@ -53,6 +54,9 @@ export default function TarotCard({ face, label, highlighted, size = "md" }: Pro
                 {face.art}
               </div>
               <h3 className={`font-bold text-stone-900 ${lg ? "text-2xl" : "text-xl"}`}>{face.name}</h3>
+              {face.species && (
+                <p className="mt-0.5 text-xs tracking-wider text-stone-500">{face.species}</p>
+              )}
               <p className="mt-1 text-sm text-stone-600">{face.tagline}</p>
               <div className="mt-2 flex flex-wrap justify-center gap-1.5">
                 {face.keywords.map((k) => (

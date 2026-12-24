@@ -258,9 +258,11 @@ function cardFace(info: CardInfo, art: React.ReactNode): TarotFace {
     arcana: info.arcana,
     art,
     name: info.name,
+    species: info.species,
     tagline: info.tagline,
     keywords: info.keywords,
     sections: [
+      ...(info.origin ? [{ title: `원작 속 모습 · ${info.species}`, text: info.origin }] : []),
       { title: "성향", text: info.description },
       { title: "스타일", text: info.style },
       { title: "빛나는 순간", text: info.shine },
@@ -287,6 +289,7 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
     arcana: animalInfo.arcana,
     art: <AnimalArt animal={result.animal} />,
     name: `${abcInfo.name} ${animalInfo.name}`,
+    species: animalInfo.species,
     tagline: `${ABC_MODIFIER[result.abc]} ${animalInfo.tagline}`,
     keywords: [...animalInfo.keywords, ...abcInfo.keywords.slice(0, 1)],
     badges: [
@@ -294,6 +297,9 @@ function ResultView({ result, onRestart }: { result: ResultData; onRestart: () =
       { icon: <CompassArt />, text: `${code} · ${mbtiTypes[code]} 성향` },
     ],
     sections: [
+      ...(animalInfo.origin
+        ? [{ title: `원작 속 모습 · ${animalInfo.species}`, text: animalInfo.origin }]
+        : []),
       { title: `${animalInfo.name} 성향`, text: animalInfo.description },
       { title: "스타일", text: animalInfo.style },
       { title: `${abcInfo.name} 성향`, text: `${abcInfo.description} ${abcInfo.style}` },

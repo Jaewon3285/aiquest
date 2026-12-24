@@ -189,6 +189,8 @@ export interface CardInfo {
   numeral: string; // 카드 번호 (로마 숫자)
   arcana: string; // 타로풍 카드 이름
   name: string;
+  species?: string; // 원작에서의 동물 종류
+  origin?: string; // 원작 속 모습
   emoji: string;
   tagline: string;
   keywords: string[];
@@ -206,6 +208,8 @@ export const animals: Record<Animal, AnimalInfo> = {
     numeral: "I",
     arcana: "황제 · The Sovereign",
     name: "나폴레옹",
+    species: "돼지",
+    origin: "농장 동물들을 이끄는 덩치 큰 수퇘지입니다. 말수는 적지만 결정을 내리고 판을 정하는 자리에 섭니다.",
     emoji: "🐗",
     tagline: "판을 읽고 결정하는 지휘형",
     keywords: ["결단", "주도", "구조화"],
@@ -220,6 +224,8 @@ export const animals: Record<Animal, AnimalInfo> = {
     numeral: "II",
     arcana: "별 · The Star",
     name: "스노볼",
+    species: "돼지",
+    origin: "나폴레옹과 함께 농장을 이끌던 돼지입니다. 풍차 건설 같은 새 계획을 내놓고 동물들 앞에서 연설하며 앞날을 그립니다.",
     emoji: "🐷",
     tagline: "처음 세운 뜻을 놓지 않는 개혁형",
     keywords: ["이상", "문제 제기", "원칙"],
@@ -234,6 +240,8 @@ export const animals: Record<Animal, AnimalInfo> = {
     numeral: "III",
     arcana: "마법사 · The Magician",
     name: "스퀼러",
+    species: "돼지",
+    origin: "작고 통통한 돼지로, 말솜씨가 뛰어납니다. 지도부의 결정을 동물들에게 풀어 설명하는 역할을 맡습니다.",
     emoji: "📣",
     tagline: "말로 길을 열어 주는 해설형",
     keywords: ["설득", "언어", "연결"],
@@ -248,6 +256,8 @@ export const animals: Record<Animal, AnimalInfo> = {
     numeral: "IV",
     arcana: "힘 · Strength",
     name: "복서",
+    species: "말 (짐말)",
+    origin: "농장에서 가장 힘센 짐말입니다. ‘내가 더 열심히 일하겠다’를 신조로 삼고 누구보다 오래 일합니다.",
     emoji: "🐴",
     tagline: "묵묵히 끝까지 해내는 헌신형",
     keywords: ["성실", "책임", "지구력"],
@@ -262,6 +272,8 @@ export const animals: Record<Animal, AnimalInfo> = {
     numeral: "V",
     arcana: "은둔자 · The Hermit",
     name: "벤자민",
+    species: "당나귀",
+    origin: "농장에서 가장 나이 많은 당나귀입니다. 말수가 적고, 한 걸음 떨어져서 농장에서 일어나는 일을 모두 지켜봅니다.",
     emoji: "🫏",
     tagline: "한 발 떨어져 읽어내는 관찰형",
     keywords: ["통찰", "거리 두기", "장기 시야"],
@@ -276,6 +288,8 @@ export const animals: Record<Animal, AnimalInfo> = {
     numeral: "VI",
     arcana: "운명의 수레바퀴 · Wheel of Fortune",
     name: "양떼",
+    species: "양",
+    origin: "무리 지어 함께 움직이는 양들입니다. 배운 구호를 다 함께 외치며 농장의 분위기를 만듭니다.",
     emoji: "🐑",
     tagline: "흐름과 함께 가는 어울림형",
     keywords: ["조화", "공감대", "안정"],
